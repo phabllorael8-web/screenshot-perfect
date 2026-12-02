@@ -47,6 +47,8 @@
   --highlight: oklch(0.87 0.17 90);
   --destructive: oklch(0.55 0.2 28);
   --on-image: oklch(1 0 0);
+  --on-image-contrast: oklch(0.25 0.026 255);
+  --on-highlight: oklch(0.25 0.026 255);
   --overlay: linear-gradient(
     0deg,
     oklch(0.16 0.035 255 / 0.93),
@@ -58,6 +60,36 @@
   --notice-border: oklch(0.9 0.09 90);
   --success: oklch(0.53 0.13 155);
   --radius: 8px;
+}
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.185 0.02 257);
+  --foreground: oklch(0.93 0.012 255);
+  --primary: oklch(0.58 0.19 257);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.235 0.022 257);
+  --secondary-foreground: oklch(0.86 0.05 256);
+  --muted: oklch(0.24 0.02 257);
+  --muted-foreground: oklch(0.75 0.02 255);
+  --accent: oklch(0.28 0.035 257);
+  --accent-foreground: oklch(0.9 0.04 256);
+  --border: oklch(0.32 0.02 257);
+  --card: oklch(0.225 0.024 257);
+  --highlight: oklch(0.85 0.16 90);
+  --destructive: oklch(0.66 0.19 25);
+  --on-image: oklch(1 0 0);
+  --on-image-contrast: oklch(0.185 0.02 257);
+  --on-highlight: oklch(0.185 0.02 257);
+  --overlay: linear-gradient(
+    0deg,
+    oklch(0.08 0.018 257 / 0.95),
+    oklch(0.1 0.018 257 / 0.35) 65%,
+    transparent
+  );
+  --soft-shadow: 0 4px 18px oklch(0 0 0 / 0.4);
+  --notice: oklch(0.26 0.05 90);
+  --notice-border: oklch(0.42 0.09 90);
+  --success: oklch(0.72 0.14 155);
 }
 * {
   border-color: var(--border);
@@ -308,7 +340,7 @@ img {
   border-radius: 3px;
 }
 .category-label.yellow {
-  color: var(--foreground);
+  color: var(--on-highlight);
   background: var(--highlight);
 }
 .lead-content h2 {
@@ -335,7 +367,7 @@ img {
 }
 .hero-button {
   background: var(--on-image);
-  color: var(--foreground);
+  color: var(--on-image-contrast);
   font-size: 11px;
   box-shadow: none;
 }
