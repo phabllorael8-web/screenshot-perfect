@@ -50,7 +50,7 @@ function presentationStories(schoolId: string | undefined, categories: Database[
       id: "f1000000-0000-4000-8000-000000000003",
       title: "Estudantes da escola publicam livro de poemas sobre a fauna brasileira",
       summary: "A coletânea digital “A Fauna Descrita em Poemas” reúne mais de 34 poemas e ilustrações produzidos por alunos sobre espécies ameaçadas de extinção.",
-      body: "Estudantes do CETI Cristino Castelo Branco produziram o e-book “A Fauna Descrita em Poemas”, com mais de 34 poemas sobre animais brasileiros ameaçados de extinção. A iniciativa nasceu em uma Oficina de Poemas ligada ao Clube de Leitura da Seduc e integrou escrita autoral, criatividade e conscientização ambiental.\n\nFonte: https://www.muraldavila.com.br/noticias/estudantes-da-rede-estadual-publicam-livro-de-poesias-sobre-preservacao-da-fauna-brasileira-ameacada-de-extincao-87869.html",
+      body: "Estudantes do CETI Cristino Castelo Branco produziram o e-book “A Fauna Descrita em Poemas”, com mais de 34 poemas sobre animais brasileiros ameaçados de extinção. A iniciativa nasceu em uma Oficina de Poemas ligada ao Clube de Leitura da Seduc e integrou escrita autoral, criatividade e conscientização ambiental.\n\nFonte: https://fb.pensarpiaui.com/noticias/estudantes-da-rede-estadual-publicam-livro-de-poesias-sobre-preservacao-da-fauna-brasileira-ameacada-de-extincao/75304",
       category_id: category("Educação"),
       published_at: "2026-05-25T14:00:00-03:00",
       featured: false,
