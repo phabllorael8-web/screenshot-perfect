@@ -29,6 +29,8 @@ function Article() {
   const source = articleSource(post.body);
   const [views, setViews] = useState(post.views);
   useEffect(() => {
+    // Presentation-only articles have fixed IDs and are not database records.
+    if (post.id.startsWith("f1000000-")) return;
     const key = `view:${post.id}`;
     if (sessionStorage.getItem(key)) return;
     supabase.rpc("record_view", { post_id: post.id }).then(({ error }) => {
@@ -69,15 +71,12 @@ function Article() {
           <span>
             {day(post.published_at)} às {time(post.published_at)}
           </span>
-          <span className="flex items-center gap-1">
+          { !post.id.startsWith("f1000000-") && <span className="flex items-center gap-1">
             <Eye size={13} />
             {views} visualizações
-          </span>
+          </span> }
         </div>
         {post.image_url && <img src={post.image_url} alt={post.title} className="article-cover" />}
-        {post.is_example && (
-          <p className="example-note">Conteúdo ilustrativo · Imagem gerada por IA.</p>
-        )}
         {post.event_at && (
           <div className="filter-bar mt-6">
             <Clock size={16} />
@@ -87,15 +86,15 @@ function Article() {
           </div>
         )}
         <div className="article-body">
-          {source.body.split(/\n\n|\\n\\n/).map((p, i) => (
+          {source.body.split(/\\n\\n|\\\\n\\\\n/).map((p, i) => (
             <p key={i}>{p}</p>
           ))}
         </div>
         {source.url && (
           <p className="my-6 text-sm text-muted-foreground">
-            Resumo da reportagem original · Fonte: {" "}
+            Resumo da reportagem original · Fonte:{" "}
             <a href={source.url} target="_blank" rel="noopener noreferrer" className="text-primary underline">
-              Governo do Piauí — ler reportagem e ver fotos
+              Ler reportagem original
             </a>
           </p>
         )}
