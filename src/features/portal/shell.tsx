@@ -51,10 +51,7 @@ export function ShellHeader() {
             <GraduationCap />
           </span>
           <span>
-            Notícias
-            <span className="brand-sub">
-              da Escola<span className="brand-dot">.</span>
-            </span>
+            EducaNews<span className="brand-dot">.</span>
           </span>
         </Link>
         <form
@@ -128,7 +125,7 @@ export function ShellFooter() {
             <GraduationCap />
           </span>
           <span>
-            Notícias<span className="brand-sub">da Escola.</span>
+            EducaNews<span className="brand-dot">.</span>
           </span>
         </Link>
         <p>
@@ -146,7 +143,7 @@ export function ShellFooter() {
         </div>
       </div>
       <div className="page-width footer-bottom">
-        <span>© 2026 Notícias da Escola</span>
+        <span>© 2026 EducaNews</span>
         <span>Feito para a nossa comunidade.</span>
       </div>
     </footer>

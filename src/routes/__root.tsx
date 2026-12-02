@@ -84,13 +84,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Notícias da Escola" },
+      { title: "EducaNews" },
       {
         name: "description",
         content: "As notícias, projetos e conquistas da nossa comunidade escolar.",
       },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Notícias da Escola" },
+      { property: "og:title", content: "EducaNews" },
       { property: "og:description", content: "As histórias da nossa comunidade escolar." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

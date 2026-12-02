@@ -7,7 +7,7 @@ export const Route = createFileRoute("/sobre")({
   head: () =>
     metadata(
       "Sobre o portal",
-      "Conheça o Notícias da Escola, um espaço de encontro para alunos, professores e famílias.",
+      "Conheça o EducaNews, um espaço de encontro para alunos, professores e famílias.",
     ),
   loader: ({ context }) => context.queryClient.ensureQueryData(portalQuery),
   component: About,
@@ -18,12 +18,12 @@ function About() {
     <main className="page-width">
       <div className="page-title">
         <span className="eyebrow">NOSSA COMUNIDADE</span>
-        <h1>Notícias da Escola</h1>
+        <h1>EducaNews</h1>
         <p>Um espaço para as histórias que merecem ser compartilhadas.</p>
       </div>
       <div className="about-body">
         <p>
-          A escola é feita de pessoas, descobertas e encontros. O Notícias da Escola aproxima
+          A escola é feita de pessoas, descobertas e encontros. O EducaNews aproxima
           estudantes, professores, funcionários e responsáveis de tudo o que acontece na comunidade
           escolar.
         </p>

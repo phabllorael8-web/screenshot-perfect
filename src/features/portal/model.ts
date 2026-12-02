@@ -45,9 +45,9 @@ export function canAdmin(roles: string[]) {
 export function metadata(title: string, description: string) {
   return {
     meta: [
-      { title: `${title} | Notícias da Escola` },
+      { title: `${title} | EducaNews` },
       { name: "description", content: description },
-      { property: "og:title", content: `${title} | Notícias da Escola` },
+      { property: "og:title", content: `${title} | EducaNews` },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

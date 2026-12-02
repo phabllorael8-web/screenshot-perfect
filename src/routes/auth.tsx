@@ -8,7 +8,7 @@ import { lovable } from "@/integrations/lovable";
 import { metadata } from "@/features/portal/model";
 export const Route = createFileRoute("/auth")({
   head: () =>
-    metadata("Acesso administrativo", "Entre na sua conta para administrar o Notícias da Escola."),
+    metadata("Acesso administrativo", "Entre na sua conta para administrar o EducaNews."),
   component: Auth,
 });
 function Auth() {

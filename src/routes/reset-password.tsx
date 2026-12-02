@@ -5,7 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { metadata } from "@/features/portal/model";
 export const Route = createFileRoute("/reset-password")({
   head: () =>
-    metadata("Redefinir senha", "Defina uma nova senha para sua conta no Notícias da Escola."),
+    metadata("Redefinir senha", "Defina uma nova senha para sua conta no EducaNews."),
   component: Reset,
 });
 function Reset() {
