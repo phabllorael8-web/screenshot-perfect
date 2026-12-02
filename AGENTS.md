@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,4 +28,13 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
+
+## Portal architecture
+
+- Keep public portal reads in server functions using a publishable client and public read policies; this makes news available during SSR without privileged access.
+- Manage content with the authenticated browser client under admin-only database policies; UI guards never replace database authorization.
+- Keep profiles separate from protected role assignments; only the verified designated initial email receives the initial administrator role through a database trigger.
+- Store uploaded photos in the private school-photos bucket and resolve published paths to signed links; workspace policy blocks public buckets.
+- Keep shared portal types, filtering, and validation in src/features/portal/model.ts and route-specific metadata on each leaf; public pages share one portal query.

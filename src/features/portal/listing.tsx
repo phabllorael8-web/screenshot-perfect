@@ -1,0 +1,102 @@
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { portalQuery } from "./queries";
+import { filterPosts, type Filters } from "./model";
+import { NewsCard } from "./stories";
+export function Listing({
+  title,
+  description,
+  kind = "news",
+  categoryName,
+  initial = {},
+}: {
+  title: string;
+  description: string;
+  kind?: string;
+  categoryName?: string;
+  initial?: Filters;
+}) {
+  const { data } = useSuspenseQuery(portalQuery);
+  const [filters, setFilters] = useState<Filters>({ ...initial, kind });
+  const fixedCategory = categoryName
+    ? data.categories.find((c) => c.name === categoryName)?.id
+    : "";
+  const posts = filterPosts(data.posts, {
+    ...filters,
+    category: fixedCategory || filters.category || "",
+  });
+  const [limit, setLimit] = useState(12);
+  return (
+    <main className="page-width listing">
+      <div className="page-title">
+        <span className="eyebrow">NOTÍCIAS DA ESCOLA</span>
+        <h1>{title}</h1>
+        <p>{description}</p>
+      </div>
+      <form className="filter-bar" onSubmit={(e) => e.preventDefault()}>
+        <input
+          type="search"
+          aria-label="Buscar publicações"
+          placeholder="Pesquisar notícias..."
+          value={filters.query ?? ""}
+          onChange={(e) => setFilters({ ...filters, query: e.target.value })}
+        />
+        <select
+          aria-label="Filtrar por escola"
+          value={filters.school ?? ""}
+          onChange={(e) => setFilters({ ...filters, school: e.target.value })}
+        >
+          <option value="">Todas as escolas</option>
+          {data.schools.map((s) => (
+            <option value={s.id} key={s.id}>
+              {s.name}
+            </option>
+          ))}
+        </select>
+        {!categoryName && (
+          <select
+            aria-label="Filtrar por categoria"
+            value={filters.category ?? ""}
+            onChange={(e) => setFilters({ ...filters, category: e.target.value })}
+          >
+            <option value="">Todas as categorias</option>
+            {data.categories.map((c) => (
+              <option value={c.id} key={c.id}>
+                {c.name}
+              </option>
+            ))}
+          </select>
+        )}
+        <input
+          type="date"
+          aria-label="Filtrar por data de publicação"
+          value={filters.date ?? ""}
+          onChange={(e) => setFilters({ ...filters, date: e.target.value })}
+        />
+        <Button variant="ghost" onClick={() => setFilters({ kind })}>
+          Limpar
+        </Button>
+      </form>
+      <p className="text-xs text-muted-foreground mb-5">
+        {posts.length} {posts.length === 1 ? "publicação encontrada" : "publicações encontradas"}
+      </p>
+      <div className="news-grid">
+        {posts.slice(0, limit).map((p) => (
+          <NewsCard key={p.id} post={p} data={data} />
+        ))}
+      </div>
+      {!posts.length && (
+        <div className="empty-state">Nenhuma publicação encontrada. Tente outros filtros.</div>
+      )}
+      {posts.length > limit && (
+        <Button className="mt-6" onClick={() => setLimit(limit + 12)}>
+          Carregar mais
+        </Button>
+      )}
+      <p className="example-note">
+        Publicações marcadas como exemplo não representam acontecimentos reais.
+      </p>
+    </main>
+  );
+}
