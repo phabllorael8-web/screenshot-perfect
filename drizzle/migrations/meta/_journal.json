@@ -29,6 +29,13 @@
       "when": 1796209334871,
       "tag": "0003_restrict_internal_functions",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796209551441,
+      "tag": "0004_bind_published_photo_reads_to_owner",
+      "breakpoints": true
     }
   ]
 }

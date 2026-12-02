@@ -36,5 +36,5 @@ use the editor.
 - Keep public portal reads in server functions using a publishable client and public read policies; this makes news available during SSR without privileged access.
 - Manage content with the authenticated browser client under admin-only database policies; UI guards never replace database authorization.
 - Keep profiles separate from protected role assignments; only the verified designated initial email receives the initial administrator role through a database trigger.
-- Store uploaded photos in the private school-photos bucket and resolve published paths to signed links; workspace policy blocks public buckets.
+- Keep storage reads owner/admin-scoped; sign only editorial paths allow-listed from publicly readable posts inside the server handler for five minutes, never profile or caller-supplied paths, so public news images do not require direct storage access.
 - Keep shared portal types, filtering, and validation in src/features/portal/model.ts and route-specific metadata on each leaf; public pages share one portal query.

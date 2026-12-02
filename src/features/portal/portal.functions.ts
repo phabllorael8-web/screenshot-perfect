@@ -6,6 +6,7 @@ import science from "@/assets/science.asset.json";
 import sports from "@/assets/sports.asset.json";
 import library from "@/assets/library.asset.json";
 import culture from "@/assets/culture.asset.json";
+import { publishedPhotoPaths, PUBLIC_PHOTO_LINK_SECONDS } from './published-photos';
 export const getPortal = createServerFn({ method: "GET" }).handler(async () => {
   const url = process.env["SUPABASE_URL"];
   const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
@@ -36,11 +37,17 @@ export const getPortal = createServerFn({ method: "GET" }).handler(async () => {
     "30000000-0000-0000-0000-000000000004": culture.url,
   };
   const browserUrl = import.meta.env["VITE_SUPABASE_URL"];
+  const allowedPhotoPaths = publishedPhotoPaths(posts.data ?? []);
   async function image(value: string) {
     if (!value.startsWith("storage:")) return value;
-    const { data, error } = await client.storage
+    const path = value.slice(8);
+    if (!allowedPhotoPaths.has(path)) return '';
+    // Privileged signing is restricted to editorial paths already authorized
+    // by the public post read above, never a caller-provided storage path.
+    const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
+    const { data, error } = await supabaseAdmin.storage
       .from("school-photos")
-      .createSignedUrl(value.slice(8), 3600);
+      .createSignedUrl(path, PUBLIC_PHOTO_LINK_SECONDS);
     if (error) return "";
     const signed = data.signedUrl;
     return browserUrl ? signed.replace(String(url), browserUrl) : signed;

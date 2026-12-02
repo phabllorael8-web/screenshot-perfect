@@ -1,0 +1,1 @@
+ALTER POLICY published_photo_read ON storage.objects TO authenticated USING (bucket_id = 'school-photos' AND owner_id = (SELECT auth.uid()::text) AND EXISTS (SELECT 1 FROM public.posts WHERE image_url = 'storage:' || storage.objects.name OR 'storage:' || storage.objects.name = ANY(gallery)));
