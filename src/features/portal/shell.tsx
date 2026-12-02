@@ -1,7 +1,6 @@
 import { Link, useRouter, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import {
-  GraduationCap,
   Search,
   ArrowUpRight,
   Menu,
@@ -13,6 +12,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
+import logo from "@/assets/educanews_logo.jpg.asset.json";
 const nav = [
   ["Início", "/"],
   ["Notícias", "/noticias"],
@@ -48,7 +48,7 @@ export function ShellHeader() {
       <header className="main-header page-width">
         <Link to="/" className="brand">
           <span className="brand-icon">
-            <GraduationCap />
+            <img src={logo.url} alt="" />
           </span>
           <span>
             EducaNews<span className="brand-dot">.</span>
@@ -122,7 +122,7 @@ export function ShellFooter() {
       <div className="page-width footer-content">
         <Link to="/" className="brand">
           <span className="brand-icon">
-            <GraduationCap />
+            <img src={logo.url} alt="" />
           </span>
           <span>
             EducaNews<span className="brand-dot">.</span>
