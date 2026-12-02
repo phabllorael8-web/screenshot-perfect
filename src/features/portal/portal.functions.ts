@@ -10,8 +10,7 @@ import { publishedPhotoPaths, PUBLIC_PHOTO_LINK_SECONDS } from './published-phot
 
 // Editorial display-only stories for the CETI presentation. They are merged into
 // the public response and are never inserted into or updated in Supabase.
-function presentationStories(schoolId: string | undefined, categories: Database["public"]["Tables"]["categories"]["Row"][]) {
-  if (!schoolId) return [];
+function presentationStories(schoolId: string | null, categories: Database["public"]["Tables"]["categories"]["Row"][]) {
   const category = (name: string) => categories.find((item) => item.name.toLocaleLowerCase("pt-BR") === name.toLocaleLowerCase("pt-BR"))?.id ?? null;
   const base = {
     school_id: schoolId,
@@ -118,9 +117,11 @@ export const getPortal = createServerFn({ method: "GET" }).handler(async () => {
     })),
   );
   const targetSchool = schools.data?.find((school) =>
-    school.name.toLocaleLowerCase("pt-BR").includes("cristino castelo branco"),
+    school.name.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLocaleLowerCase("pt-BR").includes("cristino castelo branco"),
   );
-  const displayStories = presentationStories(targetSchool?.id, categories.data ?? []);
+  // Keep presentation stories visible even if the school has not yet been
+  // registered (or has a different name) in the schools table.
+  const displayStories = presentationStories(targetSchool?.id ?? null, categories.data ?? []);
   const displayIds = new Set(displayStories.map((story) => story.school_id));
   const publicPosts = [
     ...resolved.filter((post) => !post.school_id || !displayIds.has(post.school_id)),
