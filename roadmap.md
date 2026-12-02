@@ -1,8 +1,9 @@
 # Portal escolar
 
-- [ ] Portal público, notícias completas, filtros e páginas de categorias.
-- [ ] Dados persistentes, escolas, eventos, avisos e categorias.
-- [ ] Login e administração segura, com nome e foto de perfil.
-- [ ] Fotos, compartilhamento, visualizações, testes e revisão em celular.
+- [x] Portal público, notícias completas, filtros e páginas de categorias.
+- [x] Dados persistentes, escolas, eventos, avisos e categorias.
+- [x] Login e administração segura, com nome e foto de perfil.
+- [x] Fotos, compartilhamento, visualizações, testes e revisão em celular.
 
-- [ ] Autorizar o primeiro administrador pelo email informado, após confirmação da conta.
+- [x] Configurar autorização automática do email informado, após confirmação da conta.
+- [ ] Verificar cadastro, edição, exclusão e foto pelo painel autenticado — aguarda criação e confirmação da conta do usuário; conta temporária de teste recusada.
