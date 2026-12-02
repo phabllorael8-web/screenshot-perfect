@@ -42,6 +42,18 @@ export function filterPosts(posts: Post[], filters: Filters) {
 export function canAdmin(roles: string[]) {
   return roles.includes("admin");
 }
+export function articleSource(body: string) {
+  const match = body.match(/(?:^|\n\n)Fonte: (https:\/\/[^\s]+)\s*$/);
+  const candidate = match?.[1];
+  if (!candidate) return { body, url: null };
+  try {
+    const url = new URL(candidate);
+    if (url.protocol !== "https:" || url.username || url.password) return { body, url: null };
+    return { body: body.slice(0, match?.index).trim(), url: url.href };
+  } catch {
+    return { body, url: null };
+  }
+}
 export function metadata(title: string, description: string) {
   return {
     meta: [

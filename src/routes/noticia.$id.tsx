@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { ArrowLeft, Share2, Copy, Eye, Clock, MapPin } from "lucide-react";
 import { toast } from "sonner";
 import { portalQuery } from "@/features/portal/queries";
-import { metadata, day, time } from "@/features/portal/model";
+import { metadata, day, time, articleSource } from "@/features/portal/model";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 export const Route = createFileRoute("/noticia/$id")({
@@ -26,6 +26,7 @@ export const Route = createFileRoute("/noticia/$id")({
 });
 function Article() {
   const { post, school, category } = Route.useLoaderData();
+  const source = articleSource(post.body);
   const [views, setViews] = useState(post.views);
   useEffect(() => {
     const key = `view:${post.id}`;
@@ -86,10 +87,18 @@ function Article() {
           </div>
         )}
         <div className="article-body">
-          {post.body.split(/\n\n|\\n\\n/).map((p, i) => (
+          {source.body.split(/\n\n|\\n\\n/).map((p, i) => (
             <p key={i}>{p}</p>
           ))}
         </div>
+        {source.url && (
+          <p className="my-6 text-sm text-muted-foreground">
+            Resumo da reportagem original · Fonte: {" "}
+            <a href={source.url} target="_blank" rel="noopener noreferrer" className="text-primary underline">
+              Governo do Piauí — ler reportagem e ver fotos
+            </a>
+          </p>
+        )}
         {post.gallery.length > 0 && (
           <div className="gallery">
             {post.gallery.map((url, i) => (

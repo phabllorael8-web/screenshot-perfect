@@ -43,9 +43,10 @@ function About() {
           </div>
         </div>
         <p>
-          Esta é uma edição demonstrativa. As escolas, notícias e eventos iniciais são exemplos; as
-          fotografias foram geradas por inteligência artificial. A equipe responsável pode
-          substituir esse conteúdo por informações reais.
+          Nosso portal acompanha o CETI Cristino Castelo Branco, em Teresina, Piauí. As notícias
+          deste acervo são resumos de reportagens do Governo do Piauí, com as datas originais
+          preservadas e links para consultar as fontes. O EducaNews é um portal da comunidade,
+          sem vínculo oficial com o Governo do Estado.
         </p>
         <h2 className="font-bold text-xl mt-6">Contato</h2>
         <p>Os canais de contato e redes sociais serão informados pela equipe do portal.</p>

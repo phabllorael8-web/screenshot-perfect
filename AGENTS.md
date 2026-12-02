@@ -38,3 +38,4 @@ use the editor.
 - Keep profiles separate from protected role assignments; only the verified designated initial email receives the initial administrator role through a database trigger.
 - Keep storage reads owner/admin-scoped; sign only editorial paths allow-listed from publicly readable posts inside the server handler for five minutes, never profile or caller-supplied paths, so public news images do not require direct storage access.
 - Keep shared portal types, filtering, and validation in src/features/portal/model.ts and route-specific metadata on each leaf; public pages share one portal query.
+- Store imported news as attributed summaries with a trailing HTTPS source in the body, parsed by the shared model; this preserves provenance without changing editorial forms.

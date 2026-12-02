@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { filterPosts, canAdmin, postSchema, type Post } from "./model";
+import { filterPosts, canAdmin, postSchema, articleSource, type Post } from "./model";
 const base: Post = {
   id: "1",
   title: "Feira de ciências",
@@ -31,6 +31,14 @@ const posts = [
   },
 ];
 describe("Portal rules", () => {
+  it("preserves the official school article source", () => {
+    const url = "https://www.pi.gov.br/detran-pi-leva-educacao-sobre-o-transito-para-estudantes-do-ceti-cristino-castelo-branco/";
+    expect(articleSource(`Relato verificado.\n\nFonte: ${url}`)).toEqual({ body: "Relato verificado.", url });
+  });
+  it("does not expose unsafe source links", () => {
+    expect(articleSource("Relato.\n\nFonte: javascript:alert(1)").url).toBeNull();
+    expect(articleSource("Relato.\n\nFonte: https://user:password@example.com/").url).toBeNull();
+  });
   it("filters news by selected school", () =>
     expect(filterPosts(posts, { school: "escola-a" }).map((p) => p.id)).toEqual(["1"]));
   it("filters news by category", () =>

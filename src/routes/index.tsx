@@ -24,7 +24,7 @@ export const Route = createFileRoute("/")({
   head: () =>
     metadata(
       "Início",
-      "Notícias, projetos, eventos e conquistas das escolas. Acompanhe tudo o que acontece na nossa comunidade escolar.",
+      "Notícias reais do CETI Cristino Castelo Branco, em Teresina, com fontes oficiais e datas originais.",
     ),
   loader: ({ context }) => context.queryClient.ensureQueryData(portalQuery),
   component: Index,
@@ -57,9 +57,9 @@ function Index() {
       <main className="page-width">
         <section className="intro">
           <div>
-            <span className="eyebrow">NOSSA COMUNIDADE EM MOVIMENTO</span>
-            <h1>O que acontece na escola, acontece aqui.</h1>
-            <p>Notícias, descobertas e conquistas que fazem parte do nosso dia a dia.</p>
+            <span className="eyebrow">EDUCANEWS · TERESINA, PI</span>
+            <h1>CETI Cristino Castelo Branco</h1>
+            <p>As histórias e conquistas da nossa escola, com informação de verdade.</p>
           </div>
           <div className="school-select">
             <School size={17} />
@@ -79,12 +79,12 @@ function Index() {
         </section>
         {lead ? (
           <section className="feature-grid" aria-label="Notícias em destaque">
-            <article className="lead-story">
-              <img
+            <article className={`lead-story ${lead.image_url ? "" : "lead-story-text"}`}>
+              {lead.image_url && <img
                 src={lead.image_url}
-                alt="Estudantes apresentam um projeto de robótica na feira de ciências"
+                alt={lead.title}
                 fetchPriority="high"
-              />
+              />}
               <div className="lead-content">
                 <span className="category-label yellow">EM DESTAQUE</span>
                 <h2>{lead.title}</h2>
@@ -109,8 +109,8 @@ function Index() {
             </article>
             <div className="side-features">
               {side.map((p) => (
-                <Link to="/noticia/$id" params={{ id: p.id }} key={p.id} className="side-story">
-                  <img src={p.image_url} alt={p.title} />
+                <Link to="/noticia/$id" params={{ id: p.id }} key={p.id} className={`side-story ${p.image_url ? "" : "side-story-text"}`}>
+                  {p.image_url && <img src={p.image_url} alt={p.title} />}
                   <div className="side-story-body">
                     <span
                       className={`text-category ${data.categories.find((c) => c.id === p.category_id)?.name === "Esportes" ? "sport" : ""}`}
@@ -180,9 +180,7 @@ function Index() {
                 </Button>
               </div>
             )}
-            <p className="example-note">
-              Edição demonstrativa · Escolas e publicações ilustrativas. Imagens geradas por IA.
-            </p>
+            <p className="example-note">Acervo de reportagens · Datas originais de publicação preservadas.</p>
           </section>
           <aside className="sidebar">
             <section>
@@ -234,12 +232,12 @@ function Index() {
             <Users size={28} />
           </div>
           <div>
-            <h2>Cada escola tem uma história. A sua também.</h2>
+            <h2>Nossa escola tem uma história.</h2>
             <p>Acompanhe de perto as novidades da sua comunidade escolar.</p>
           </div>
           <Button asChild>
             <Link to="/noticias" search={{}}>
-              Explore as escolas
+              Notícias da escola
               <ArrowRight />
             </Link>
           </Button>

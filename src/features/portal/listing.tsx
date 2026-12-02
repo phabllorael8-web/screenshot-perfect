@@ -94,9 +94,9 @@ export function Listing({
           Carregar mais
         </Button>
       )}
-      <p className="example-note">
+      {posts.some((p) => p.is_example) && <p className="example-note">
         Publicações marcadas como exemplo não representam acontecimentos reais.
-      </p>
+      </p>}
     </main>
   );
 }

@@ -1,5 +1,7 @@
 # Portal escolar
 
+- [ ] Substituir exemplos por notícias verificadas do CETI Cristino Castelo Branco, com datas, fontes e fotos reais.
+
 - [x] Portal público, notícias completas, filtros e páginas de categorias.
 - [x] Dados persistentes, escolas, eventos, avisos e categorias.
 - [x] Login e administração segura, com nome e foto de perfil.
