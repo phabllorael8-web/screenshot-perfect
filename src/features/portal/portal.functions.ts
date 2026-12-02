@@ -7,6 +7,66 @@ import sports from "@/assets/sports.asset.json";
 import library from "@/assets/library.asset.json";
 import culture from "@/assets/culture.asset.json";
 import { publishedPhotoPaths, PUBLIC_PHOTO_LINK_SECONDS } from './published-photos';
+
+// Editorial display-only stories for the CETI presentation. They are merged into
+// the public response and are never inserted into or updated in Supabase.
+function presentationStories(schoolId: string | undefined, categories: Database["public"]["Tables"]["categories"]["Row"][]) {
+  if (!schoolId) return [];
+  const category = (name: string) => categories.find((item) => item.name.toLocaleLowerCase("pt-BR") === name.toLocaleLowerCase("pt-BR"))?.id ?? null;
+  const base = {
+    school_id: schoolId,
+    author: "Redação EducaNews · Fontes externas",
+    image_url: "",
+    gallery: [] as string[],
+    event_at: null,
+    location: "",
+    views: 0,
+    is_example: false,
+    kind: "news" as const,
+  };
+  return [
+    {
+      ...base,
+      id: "f1000000-0000-4000-8000-000000000001",
+      title: "Estudante do CETI Cristino Castelo Branco representará o Piauí na Taça das Favelas Brasil",
+      summary: "Kauê Santos, de 17 anos, foi convocado para a competição nacional em Curitiba após se destacar na etapa estadual. A Seduc-PI custeará as passagens do estudante-atleta.",
+      body: "O estudante-atleta Kauê Santos, de 17 anos, do CETI Cristino Castelo Branco, foi convocado para representar o Piauí na Taça das Favelas Brasil 2026, em Curitiba. A convocação veio após seu destaque na etapa estadual. A participação do jovem também conta com apoio da escola, da família e da Secretaria de Estado da Educação, que custeará as passagens aéreas.\n\nFonte: https://piauihoje.com/noticias/esportes/estudante-de-teresina-representara-piaui-na-taca-das-favelas-470994.html",
+      category_id: category("Esportes"),
+      published_at: "2026-11-12T13:44:00-03:00",
+      featured: true,
+    },
+    {
+      ...base,
+      id: "f1000000-0000-4000-8000-000000000002",
+      title: "CETI Cristino Castelo Branco realiza sua primeira feira literária",
+      summary: "Com o tema “Piauí é Pertencimento”, estudantes apresentaram trabalhos inspirados em obras de autores piauienses e participaram de rodas de conversa.",
+      body: "O CETI Cristino Castelo Branco realizou, em 17 de novembro de 2026, sua primeira feira literária, com o tema “Piauí é Pertencimento”. A programação reuniu estudantes e professores em apresentações inspiradas em obras como Ataliba, o Vaqueiro e Palha de Arroz. A Academia Piauiense de Letras destinou à escola mais de 300 exemplares de literatura piauiense, com mais de 120 títulos.\n\nFonte: https://seduc.pi.gov.br/noticias/noticia/13739/primeira-feira-literaria-do-ceti-cristino-castelo-branco-destaca-obras-de-autores-piauienses",
+      category_id: category("Cultura"),
+      published_at: "2026-11-17T12:00:00-03:00",
+      featured: false,
+    },
+    {
+      ...base,
+      id: "f1000000-0000-4000-8000-000000000003",
+      title: "Estudantes da escola publicam livro de poemas sobre a fauna brasileira",
+      summary: "A coletânea digital “A Fauna Descrita em Poemas” reúne mais de 34 poemas e ilustrações produzidos por alunos sobre espécies ameaçadas de extinção.",
+      body: "Estudantes do CETI Cristino Castelo Branco produziram o e-book “A Fauna Descrita em Poemas”, com mais de 34 poemas sobre animais brasileiros ameaçados de extinção. A iniciativa nasceu em uma Oficina de Poemas ligada ao Clube de Leitura da Seduc e integrou escrita autoral, criatividade e conscientização ambiental.\n\nFonte: https://www.muraldavila.com.br/noticias/estudantes-da-rede-estadual-publicam-livro-de-poesias-sobre-preservacao-da-fauna-brasileira-ameacada-de-extincao-87869.html",
+      category_id: category("Educação"),
+      published_at: "2026-05-25T14:00:00-03:00",
+      featured: false,
+    },
+    {
+      ...base,
+      id: "f1000000-0000-4000-8000-000000000004",
+      title: "Adolescente é apreendido após ocorrência com drogas no CETI Cristino Castelo Branco",
+      summary: "A Polícia Militar foi acionada pela direção da escola. Segundo a reportagem, foram encontrados 28 invólucros de substância semelhante à maconha; o caso segue sob apuração.",
+      body: "Em 23 de março de 2026, a Polícia Militar foi acionada pela direção do CETI Cristino Castelo Branco após suspeita de comercialização de entorpecentes nas dependências da unidade. Segundo a reportagem, durante a abordagem foram encontrados 28 invólucros de substância análoga à maconha. A Secretaria de Estado da Educação informou que acompanha a ocorrência, que ficou sob apuração das autoridades competentes.\n\nFonte: https://jornalpequeno.com.br/2026/03/24/adolescente-e-apreendido-com-drogas-dentro-de-escola-publica/",
+      category_id: category("Avisos"),
+      published_at: "2026-03-24T08:00:00-03:00",
+      featured: false,
+    },
+  ];
+}
 export const getPortal = createServerFn({ method: "GET" }).handler(async () => {
   const url = process.env["SUPABASE_URL"];
   const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
@@ -42,8 +102,6 @@ export const getPortal = createServerFn({ method: "GET" }).handler(async () => {
     if (!value.startsWith("storage:")) return value;
     const path = value.slice(8);
     if (!allowedPhotoPaths.has(path)) return '';
-    // Privileged signing is restricted to editorial paths already authorized
-    // by the public post read above, never a caller-provided storage path.
     const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
     const { data, error } = await supabaseAdmin.storage
       .from("school-photos")
@@ -59,7 +117,16 @@ export const getPortal = createServerFn({ method: "GET" }).handler(async () => {
       gallery: await Promise.all(p.gallery.map(image)),
     })),
   );
-  return { posts: resolved, schools: schools.data ?? [], categories: categories.data ?? [] };
+  const targetSchool = schools.data?.find((school) =>
+    school.name.toLocaleLowerCase("pt-BR").includes("cristino castelo branco"),
+  );
+  const displayStories = presentationStories(targetSchool?.id, categories.data ?? []);
+  const displayIds = new Set(displayStories.map((story) => story.school_id));
+  const publicPosts = [
+    ...resolved.filter((post) => !post.school_id || !displayIds.has(post.school_id)),
+    ...displayStories,
+  ].sort((a, b) => b.published_at.localeCompare(a.published_at));
+  return { posts: publicPosts, schools: schools.data ?? [], categories: categories.data ?? [] };
 });
 export const getAdmin = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
