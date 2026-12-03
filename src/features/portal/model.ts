@@ -57,7 +57,7 @@ export function articleSource(body: string) {
 export function metadata(title: string, description: string) {
   return {
     meta: [
-      { title: `${title} | EducaNews` },
+      { title: `${title} | CETI Cristino Castelo Branco` },
       { name: "description", content: description },
       { property: "og:title", content: `${title} | EducaNews` },
       { property: "og:description", content: description },
