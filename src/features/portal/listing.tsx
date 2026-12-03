@@ -40,7 +40,7 @@ export function Listing({
   return (
     <main className="page-width listing">
       <div className="page-title">
-        <span className="eyebrow">EDUCANEWS</span>
+        <span className="eyebrow">CETI CRISTINO CASTELO BRANCO</span>
         <h1>{title}</h1>
         <p>{description}</p>
       </div>
