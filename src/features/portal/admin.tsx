@@ -606,3 +606,74 @@ function Profile() {
     </form>
   );
 }
+
+function EnrollmentRequests() {
+  const [items, setItems] = useState<EnrollmentRequest[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+    supabase
+      .from("enrollment_requests")
+      .select("*")
+      .order("created_at", { ascending: false })
+      .then(({ data, error }) => {
+        if (!active) return;
+        if (error) setError("Não foi possível carregar as solicitações.");
+        else setItems(data ?? []);
+        setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  return (
+    <section>
+      <div className="mb-5">
+        <h2 className="text-xl font-bold">Solicitações de pré-inscrição · 2027</h2>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Dados enviados pelos responsáveis no formulário público do CETI Cristino Castelo Branco.
+        </p>
+      </div>
+      {loading ? (
+        <p className="empty-state">Carregando solicitações...</p>
+      ) : error ? (
+        <p role="alert" className="form-error">{error}</p>
+      ) : !items.length ? (
+        <p className="empty-state">Nenhuma solicitação recebida ainda.</p>
+      ) : (
+        <div className="space-y-4">
+          {items.map((item) => (
+            <article key={item.id} className="rounded-xl border border-border bg-card p-5">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <h3 className="font-bold">{item.student_name}</h3>
+                  <p className="text-sm text-muted-foreground">{item.grade}</p>
+                </div>
+                <span className="text-xs text-muted-foreground">
+                  Recebida em {day(item.created_at)}
+                </span>
+              </div>
+              <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+                <div><dt className="text-muted-foreground">Responsável</dt><dd className="font-medium">{item.guardian_name}</dd></div>
+                <div><dt className="text-muted-foreground">Telefone</dt><dd className="font-medium">{item.phone}</dd></div>
+                {item.email && <div><dt className="text-muted-foreground">E-mail</dt><dd className="font-medium">{item.email}</dd></div>}
+              </dl>
+              {item.message && <p className="mt-3 whitespace-pre-wrap text-sm text-muted-foreground">{item.message}</p>}
+              <div className="mt-4 flex flex-wrap gap-2">
+                <Button size="sm" asChild>
+                  <a href={`https://wa.me/${item.phone.replace(/\\D/g, "")}`} target="_blank" rel="noreferrer">
+                    Contatar pelo WhatsApp
+                  </a>
+                </Button>
+                {item.email && <Button size="sm" variant="outline" asChild><a href={`mailto:${item.email}`}>Enviar e-mail</a></Button>}
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
