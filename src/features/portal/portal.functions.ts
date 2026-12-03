@@ -118,7 +118,6 @@ function presentationStories(schoolId: string | null, categories: Database["publ
       published_at: "2025-10-01T10:00:00-03:00",
       event_at: "2025-09-29T08:00:00-03:00",
       location: "Aldeia Nazaré · Lagoa de São Francisco, PI",
-      image_url: "https://www.pi.gov.br/wp-content/uploads/2025/05/download-19-1.jpg",
     },
     {
       ...base,
@@ -131,7 +130,6 @@ function presentationStories(schoolId: string | null, categories: Database["publ
       published_at: "2026-09-16T12:00:00-03:00",
       event_at: "2026-09-16T09:00:00-03:00",
       location: "CETI Cristino Castelo Branco · Teresina",
-      image_url: "https://www.pi.gov.br/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-17-at-13.41.32.jpeg",
     },
     {
       ...base,
