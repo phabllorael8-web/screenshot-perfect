@@ -144,7 +144,6 @@ function presentationStories(schoolId: string | null, categories: Database["publ
       location: "CETI Cristino Castelo Branco · Teresina",
       image_url: "https://www.pi.gov.br/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-17-at-13.41.32.jpeg",
     },
-    },
   ];
 }
 export const getPortal = createServerFn({ method: "GET" }).handler(async () => {
