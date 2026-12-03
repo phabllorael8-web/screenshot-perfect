@@ -18,7 +18,7 @@ export function NewsCard({ post, data }: { post: Post; data: PortalData }) {
         </div>
         <div className="card-date">
           <Clock size={11} />
-          <time>{day(post.published_at)}</time>
+          <time>{day(post.kind === "event" ? post.event_at ?? post.published_at : post.published_at)}</time>
           <ArrowRight size={13} className="ml-auto text-primary" />
         </div>
       </div>
