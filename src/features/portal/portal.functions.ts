@@ -276,12 +276,16 @@ export const getPortal = createServerFn({ method: "GET" }).handler(async () => {
   // Keep presentation stories visible even if the school has not yet been
   // registered (or has a different name) in the schools table.
   const displayStories = presentationStories(targetSchool?.id ?? null, categories.data ?? []);
-  const displayIds = new Set(displayStories.map((story) => story.school_id));
+  // This portal is dedicated to one unit only: never expose posts from other schools.
   const publicPosts = [
-    ...resolved.filter((post) => !post.school_id || !displayIds.has(post.school_id)),
+    ...resolved.filter((post) => targetSchool && post.school_id === targetSchool.id),
     ...displayStories,
   ].sort((a, b) => b.published_at.localeCompare(a.published_at));
-  return { posts: publicPosts, schools: schools.data ?? [], categories: categories.data ?? [] };
+  return {
+    posts: publicPosts,
+    schools: targetSchool ? [targetSchool] : [],
+    categories: categories.data ?? [],
+  };
 });
 export const getAdmin = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
