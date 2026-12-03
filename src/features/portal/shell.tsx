@@ -71,8 +71,8 @@ export function ShellHeader() {
           />
         </form>
         <Button variant="outline" asChild className="school-link">
-          <Link to="/noticias" search={{}}>
-            <School /> Encontre sua escola
+          <Link to="/matriculas">
+            <School /> Matrículas 2027
           </Link>
         </Button>
         <Button
