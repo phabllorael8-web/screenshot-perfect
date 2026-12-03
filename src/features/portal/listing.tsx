@@ -42,7 +42,9 @@ export function Listing({
   const posts = filterPosts(sourcePosts, {
     ...filters,
     kind: kind === "event" ? "" : filters.kind,
-    category: fixedCategory || filters.category || "",
+    // Historical events should not be hidden by a category left selected
+    // in the listing controls; show every category for the school's archive.
+    category: kind === "event" ? "" : fixedCategory || filters.category || "",
   });
   const [limit, setLimit] = useState(12);
   return (
