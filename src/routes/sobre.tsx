@@ -48,6 +48,15 @@ function About() {
           preservadas e links para consultar as fontes. O EducaNews é um portal da comunidade,
           sem vínculo oficial com o Governo do Estado.
         </p>
+        <section className="mt-8 rounded-xl border border-border bg-card p-5">
+          <h2 className="font-bold text-xl">Criação e desenvolvimento</h2>
+          <p className="mt-3">
+            <strong>Criador:</strong> Phabllo Rael Coutinho Teixeira.
+          </p>
+          <p className="mt-1">
+            <strong>Colaboradores:</strong> Bárbara Gabrielle e Marcos Antônio.
+          </p>
+        </section>
         <h2 className="font-bold text-xl mt-6">Contato</h2>
         <p>Os canais de contato e redes sociais serão informados pela equipe do portal.</p>
         <Button asChild>
