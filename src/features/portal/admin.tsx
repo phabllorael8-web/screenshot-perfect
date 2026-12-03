@@ -6,11 +6,14 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { type PortalData, type Post, postSchema, day } from "./model";
-type Tab = "news" | "event" | "notice" | "schools" | "categories" | "profile";
+import type { Database } from "@/integrations/supabase/types";
+type EnrollmentRequest = Database["public"]["Tables"]["enrollment_requests"]["Row"];
+type Tab = "news" | "event" | "notice" | "schools" | "categories" | "enrollments" | "profile";
 const tabs: [Tab, string][] = [
   ["news", "Notícias"],
   ["event", "Eventos"],
   ["notice", "Avisos"],
+  ["enrollments", "Matrículas 2027"],
   ["schools", "Escolas"],
   ["categories", "Categorias"],
   ["profile", "Meu perfil"],
@@ -177,7 +180,7 @@ export function Admin({ data, allowed }: { data: PortalData; allowed: boolean })
             <LogOut />
             Sair
           </Button>
-          {tab !== "profile" && (
+          {tab !== "profile" && tab !== "enrollments" && (
             <Button
               onClick={() => {
                 setError("");
@@ -210,6 +213,8 @@ export function Admin({ data, allowed }: { data: PortalData; allowed: boolean })
       </div>
       {tab === "profile" ? (
         <Profile />
+      ) : tab === "enrollments" ? (
+        <EnrollmentRequests />
       ) : (
         <>
           {editing && (
