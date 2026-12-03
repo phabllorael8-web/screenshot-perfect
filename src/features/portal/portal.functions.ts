@@ -302,10 +302,19 @@ export const getAdmin = createServerFn({ method: "GET" })
     ]);
     if (posts.error || schools.error || categories.error)
       throw new Error("Não foi possível carregar a administração.");
+    const targetSchool = (schools.data ?? []).find((school) =>
+      school.name
+        .normalize("NFD")
+        .replace(/[\\u0300-\\u036f]/g, "")
+        .toLocaleLowerCase("pt-BR")
+        .includes("cristino castelo branco"),
+    );
     return {
       allowed: true,
-      posts: posts.data ?? [],
-      schools: schools.data ?? [],
+      posts: (posts.data ?? []).filter(
+        (post) => targetSchool && post.school_id === targetSchool.id,
+      ),
+      schools: targetSchool ? [targetSchool] : [],
       categories: categories.data ?? [],
     };
   });
