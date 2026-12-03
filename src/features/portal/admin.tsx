@@ -664,7 +664,7 @@ function EnrollmentRequests() {
               {item.message && <p className="mt-3 whitespace-pre-wrap text-sm text-muted-foreground">{item.message}</p>}
               <div className="mt-4 flex flex-wrap gap-2">
                 <Button size="sm" asChild>
-                  <a href={`https://wa.me/${item.phone.replace(/\\D/g, "")}`} target="_blank" rel="noreferrer">
+                  <a href={`https://wa.me/${item.phone.replace(/\D/g, "")}`} target="_blank" rel="noreferrer">
                     Contatar pelo WhatsApp
                   </a>
                 </Button>
