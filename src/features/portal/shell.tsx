@@ -20,6 +20,7 @@ const nav = [
   ["Esportes", "/esportes"],
   ["Projetos", "/projetos"],
   ["Avisos", "/avisos"],
+  ["Matrículas 2027", "/matriculas"],
   ["Sobre", "/sobre"],
 ] as const;
 export function ShellHeader() {
@@ -41,7 +42,7 @@ export function ShellHeader() {
     <>
       <div className="topbar">
         <div className="page-width">
-          <span>Conectando escolas. Compartilhando histórias.</span>
+          <span>Portal oficial da comunidade do CETI Cristino Castelo Branco.</span>
           <span className="top-date">Quarta-feira, 2 de dezembro de 2026</span>
         </div>
       </div>
@@ -135,7 +136,7 @@ export function ShellFooter() {
         </p>
         <div>
           <span className="footer-label">FALE COM A SUA ESCOLA</span>
-          <p>Informações de contato em breve</p>
+          <p>CETI Cristino Castelo Branco · Teresina-PI</p>
         </div>
         <div className="footer-social">
           <Mail size={20} />
@@ -143,7 +144,7 @@ export function ShellFooter() {
         </div>
       </div>
       <div className="page-width footer-bottom">
-        <span>© 2026 EducaNews</span>
+        <span>© 2026 CETI Cristino Castelo Branco</span>
         <span>Feito para a nossa comunidade.</span>
       </div>
     </footer>
