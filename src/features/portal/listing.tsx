@@ -28,8 +28,20 @@ export function Listing({
   const presentationPosts = data.posts.filter((post) =>
     post.id.startsWith("f1000000-0000-4000-8000-"),
   );
-  const posts = filterPosts(presentationPosts, {
+  // The events archive is a dedicated historical gallery. Select the
+  // editorial event records explicitly so they cannot be hidden by the news
+  // listing's default kind filter or unrelated sample publications.
+  const sourcePosts =
+    kind === "event"
+      ? data.posts.filter(
+          (post) =>
+            post.id.startsWith("f1000000-0000-4000-8000-") &&
+            post.kind === "event",
+        )
+      : presentationPosts;
+  const posts = filterPosts(sourcePosts, {
     ...filters,
+    kind: kind === "event" ? "" : filters.kind,
     category: fixedCategory || filters.category || "",
   });
   const [limit, setLimit] = useState(12);
