@@ -27,6 +27,7 @@ function presentationStories(schoolId: string | null, categories: Database["publ
     {
       ...base,
       id: "f1000000-0000-4000-8000-000000000001",
+      image_url: "https://www.meionews.com/uploads/imagens/2026/11/12/estudante-atleta-kaue-santos-de-17-anos-convocado-para-representar-o-piaui-na-taca-das-favelas-brasil-2026--be3afe2adc57ddfd.jpg",
       title: "Estudante do CETI Cristino Castelo Branco representará o Piauí na Taça das Favelas Brasil",
       summary: "Kauê Santos, de 17 anos, foi convocado para a competição nacional em Curitiba após se destacar na etapa estadual. A Seduc-PI custeará as passagens do estudante-atleta.",
       body: "O estudante-atleta Kauê Santos, de 17 anos, do CETI Cristino Castelo Branco, foi convocado para representar o Piauí na Taça das Favelas Brasil 2026, em Curitiba. A convocação veio após seu destaque na etapa estadual. A participação do jovem também conta com apoio da escola, da família e da Secretaria de Estado da Educação, que custeará as passagens aéreas.\n\nFonte: https://piauihoje.com/noticias/esportes/estudante-de-teresina-representara-piaui-na-taca-das-favelas-470994.html",
@@ -37,6 +38,7 @@ function presentationStories(schoolId: string | null, categories: Database["publ
     {
       ...base,
       id: "f1000000-0000-4000-8000-000000000002",
+      image_url: "https://www.pi.gov.br/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-17-at-13.41.32.jpeg",
       title: "CETI Cristino Castelo Branco realiza sua primeira feira literária",
       summary: "Com o tema “Piauí é Pertencimento”, estudantes apresentaram trabalhos inspirados em obras de autores piauienses e participaram de rodas de conversa.",
       body: "O CETI Cristino Castelo Branco realizou, em 17 de novembro de 2026, sua primeira feira literária, com o tema “Piauí é Pertencimento”. A programação reuniu estudantes e professores em apresentações inspiradas em obras como Ataliba, o Vaqueiro e Palha de Arroz. A Academia Piauiense de Letras destinou à escola mais de 300 exemplares de literatura piauiense, com mais de 120 títulos.\n\nFonte: https://seduc.pi.gov.br/noticias/noticia/13739/primeira-feira-literaria-do-ceti-cristino-castelo-branco-destaca-obras-de-autores-piauienses",
@@ -47,6 +49,7 @@ function presentationStories(schoolId: string | null, categories: Database["publ
     {
       ...base,
       id: "f1000000-0000-4000-8000-000000000003",
+      image_url: "https://www.pi.gov.br/wp-content/uploads/2026/05/01-2.jpg",
       title: "Estudantes da escola publicam livro de poemas sobre a fauna brasileira",
       summary: "A coletânea digital “A Fauna Descrita em Poemas” reúne mais de 34 poemas e ilustrações produzidos por alunos sobre espécies ameaçadas de extinção.",
       body: "Estudantes do CETI Cristino Castelo Branco produziram o e-book “A Fauna Descrita em Poemas”, com mais de 34 poemas sobre animais brasileiros ameaçados de extinção. A iniciativa nasceu em uma Oficina de Poemas ligada ao Clube de Leitura da Seduc e integrou escrita autoral, criatividade e conscientização ambiental.\n\nFonte: https://fb.pensarpiaui.com/noticias/estudantes-da-rede-estadual-publicam-livro-de-poesias-sobre-preservacao-da-fauna-brasileira-ameacada-de-extincao/75304",
@@ -57,6 +60,7 @@ function presentationStories(schoolId: string | null, categories: Database["publ
     {
       ...base,
       id: "f1000000-0000-4000-8000-000000000004",
+      image_url: "https://www.gp1.com.br/media/image_bank/2024/8/centro-estadual-de-tempo-integral-ceti-cristino-castelo-br-542962.jpeg.1500x1000_q85_crop.webp",
       title: "Adolescente é apreendido após ocorrência com drogas no CETI Cristino Castelo Branco",
       summary: "A Polícia Militar foi acionada pela direção da escola. Segundo a reportagem, foram encontrados 28 invólucros de substância semelhante à maconha; o caso segue sob apuração.",
       body: "Em 23 de março de 2026, a Polícia Militar foi acionada pela direção do CETI Cristino Castelo Branco após suspeita de comercialização de entorpecentes nas dependências da unidade. Segundo a reportagem, durante a abordagem foram encontrados 28 invólucros de substância análoga à maconha. A Secretaria de Estado da Educação informou que acompanha a ocorrência, que ficou sob apuração das autoridades competentes.\n\nFonte: https://jornalpequeno.com.br/2026/03/24/adolescente-e-apreendido-com-drogas-dentro-de-escola-publica/",
