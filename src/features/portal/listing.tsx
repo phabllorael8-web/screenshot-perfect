@@ -22,7 +22,13 @@ export function Listing({
   const fixedCategory = categoryName
     ? data.categories.find((c) => c.name === categoryName)?.id
     : "";
-  const posts = filterPosts(data.posts, {
+  // The public presentation listing should show only the four verified CETI
+  // Cristino Castelo Branco stories added for the presentation, not unrelated
+  // database/example publications.
+  const presentationPosts = data.posts.filter((post) =>
+    post.id.startsWith("f1000000-0000-4000-8000-"),
+  );
+  const posts = filterPosts(presentationPosts, {
     ...filters,
     category: fixedCategory || filters.category || "",
   });
