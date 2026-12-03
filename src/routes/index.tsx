@@ -124,7 +124,7 @@ function Index() {
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/45 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 p-6 md:p-10">
           <span className="mb-3 inline-flex items-center gap-2 rounded-full bg-primary px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary-foreground">
-            <School size={14} /> Nossa trajetória
+            <School size={14} /> Orgulho de fazer parte da melhor escola do Piauí!
           </span>
           <h1 className="max-w-3xl text-3xl font-bold leading-tight text-white md:text-5xl">
             CETI Cristino Castelo Branco
