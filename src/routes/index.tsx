@@ -133,6 +133,9 @@ function Index() {
             Da caminhada da comunidade às novas oportunidades: conheça os marcos,
             as transformações e as conquistas da nossa escola em Teresina.
           </p>
+          <p className="mt-4 max-w-2xl text-base font-bold text-white md:text-xl">
+            Venha construir o futuro dos seus filhos aqui!
+          </p>
         </div>
       </section>
 
