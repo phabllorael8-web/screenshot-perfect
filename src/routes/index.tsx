@@ -139,6 +139,9 @@ function Index() {
           <p className="mt-2 max-w-2xl text-sm font-semibold text-white/90 md:text-base">
             Orgulho de fazer parte da melhor escola do Piauí!
           </p>
+          <Button asChild className="mt-5">
+            <Link to="/matriculas">Quero informações sobre matrículas 2027 <ArrowRight size={16} /></Link>
+          </Button>
         </div>
       </section>
 
