@@ -103,6 +103,42 @@ export type Database = {
           },
         ]
       }
+      enrollment_requests: {
+        Row: {
+          id: string
+          student_name: string
+          guardian_name: string
+          phone: string
+          email: string | null
+          grade: string
+          message: string
+          status: string
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          student_name: string
+          guardian_name: string
+          phone: string
+          email?: string | null
+          grade: string
+          message?: string
+          status?: string
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          student_name?: string
+          guardian_name?: string
+          phone?: string
+          email?: string | null
+          grade?: string
+          message?: string
+          status?: string
+          created_at?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string
