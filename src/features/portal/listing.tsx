@@ -22,12 +22,8 @@ export function Listing({
   const fixedCategory = categoryName
     ? data.categories.find((c) => c.name === categoryName)?.id
     : "";
-  // The public presentation listing should show only the four verified CETI
-  // Cristino Castelo Branco stories added for the presentation, not unrelated
-  // database/example publications.
-  const presentationPosts = data.posts.filter((post) =>
-    post.id.startsWith("f1000000-0000-4000-8000-"),
-  );
+  // The server already scopes this portal to CETI Cristino Castelo Branco.
+  const presentationPosts = data.posts;
   // The events archive is a dedicated historical gallery. Select the
   // editorial event records explicitly so they cannot be hidden by the news
   // listing's default kind filter or unrelated sample publications.
@@ -62,18 +58,6 @@ export function Listing({
           value={filters.query ?? ""}
           onChange={(e) => setFilters({ ...filters, query: e.target.value })}
         />
-        <select
-          aria-label="Filtrar por escola"
-          value={filters.school ?? ""}
-          onChange={(e) => setFilters({ ...filters, school: e.target.value })}
-        >
-          <option value="">Todas as escolas</option>
-          {data.schools.map((s) => (
-            <option value={s.id} key={s.id}>
-              {s.name}
-            </option>
-          ))}
-        </select>
         {!categoryName && (
           <select
             aria-label="Filtrar por categoria"
