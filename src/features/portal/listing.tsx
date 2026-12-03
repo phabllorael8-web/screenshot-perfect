@@ -24,16 +24,10 @@ export function Listing({
     : "";
   // The server already scopes this portal to CETI Cristino Castelo Branco.
   const presentationPosts = data.posts;
-  // The events archive is a dedicated historical gallery. Select the
-  // editorial event records explicitly so they cannot be hidden by the news
-  // listing's default kind filter or unrelated sample publications.
+  // The events archive contains only events belonging to the selected school.
   const sourcePosts =
     kind === "event"
-      ? data.posts.filter(
-          (post) =>
-            post.id.startsWith("f1000000-0000-4000-8000-") &&
-            post.kind === "event",
-        )
+      ? data.posts.filter((post) => post.kind === "event")
       : presentationPosts;
   const posts = filterPosts(sourcePosts, {
     ...filters,
